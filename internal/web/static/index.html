@@ -1,2 +1,111 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Swell View</title></head><body></body></html>
+<html lang="en" data-theme="rad">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swell View</title>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get("theme");
+    if (q === "rad" || q === "clean") localStorage.setItem("swell-theme", q);
+    document.documentElement.dataset.theme = localStorage.getItem("swell-theme") || "rad";
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 11q4-6 8 0t8 0v5H0z' fill='%2300a0c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="rad.css">
+<link rel="stylesheet" href="clean.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo rad-only" aria-hidden="true">RAD!</span>
+    <h1>Swell View</h1>
+    <span class="tagline rad-only">~*~ totally tubular surf reports ~*~</span>
+  </div>
+  <nav class="actions" aria-label="Actions">
+    <button type="button" class="btn" data-action="toggle-spots" title="Show / hide spots (s)"><u>S</u>pots</button>
+    <button type="button" class="btn" data-action="search" title="Find &amp; add a spot (/)">Find spot</button>
+    <button type="button" class="btn" data-action="refresh" title="Refresh forecast (r)"><u>R</u>efresh</button>
+    <button type="button" class="btn theme-toggle" data-action="theme" title="Switch theme">
+      <span class="rad-only">Clean mode</span><span class="clean-only">RAD! mode</span>
+    </button>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="window" hidden>
+    <div class="titlebar"><span>Spots</span><span class="winbtns rad-only" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <ol id="spot-list" class="window-body"></ol>
+  </aside>
+
+  <main id="main">
+    <section class="window" id="spot-window">
+      <div class="titlebar">
+        <span><strong id="spot-name">Loading…</strong> <span id="spot-region" class="region"></span></span>
+        <span class="winbtns rad-only" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+      </div>
+      <div class="window-body">
+        <nav id="days" class="days" role="tablist" aria-label="Forecast days"></nav>
+        <div id="summary" class="summary" aria-live="polite"></div>
+        <div id="conditions" class="conditions">
+          <h2 class="box-title">Tides &amp; Light</h2>
+          <div><b>Tides:</b> <span id="tides">—</span></div>
+          <div><b>Sun:</b> <span id="sun">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window">
+      <div class="titlebar"><span>Hourly</span><span class="winbtns rad-only" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="window-body table-wrap">
+        <table id="hourly">
+          <thead><tr><th>Time</th><th>Rating</th><th>Tide</th><th>Surf</th><th>Primary swell</th><th>Secondary swell</th><th>Wind</th><th>Weather</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="window">
+      <div class="titlebar">
+        <span>Surf Height (ft)</span>
+        <span class="legend"><i class="sw sw-primary"></i> Primary <i class="sw sw-secondary"></i> Secondary</span>
+      </div>
+      <div class="window-body"><div id="chart" class="chart"></div></div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <p class="keys">
+    <kbd>1</kbd>–<kbd>9</kbd> spots · <kbd>s</kbd> spots list · <kbd>/</kbd> find spot ·
+    <kbd>[</kbd><kbd>]</kbd> day · <kbd>r</kbd> refresh · <kbd>x</kbd> remove spot
+  </p>
+  <div class="rad-only rad-footer">
+    <span class="construction">🚧 UNDER CONSTRUCTION 🚧</span>
+    <span class="counter">You are visitor <span id="hits" class="odometer">000000</span></span>
+    <span class="webring">« <a href="#" data-action="prev-spot">prev</a> | Surf Webring | <a href="#" data-action="next-spot">next</a> »</span>
+    <span class="bestviewed">Best viewed in Netscape Navigator 4.0 at 1024×768</span>
+  </div>
+  <p class="clean-only credit">Data from Surfline. Forecasts cached for 15 minutes.</p>
+</footer>
+
+<dialog id="search-dialog" class="window">
+  <div class="titlebar"><span>Find a spot</span><span class="winbtns rad-only" aria-hidden="true"><i>×</i></span></div>
+  <form id="search-form" class="window-body" autocomplete="off">
+    <label for="search-input">Name, Surfline URL, or spot id</label>
+    <div class="search-row">
+      <input id="search-input" type="search" placeholder="e.g. Swamis, Trestles, Pipeline…" required>
+      <button type="submit" class="btn">Search</button>
+      <button type="button" class="btn" data-action="close-search">Cancel</button>
+    </div>
+    <p id="search-status" class="status"></p>
+    <ul id="search-results" class="results"></ul>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
