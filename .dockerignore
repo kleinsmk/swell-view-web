@@ -1,4 +1,31 @@
+# Version control
 .git
-dist
-docs
+.gitignore
+
+# Documentation and design notes
 *.md
+docs/
+
+# Go tests and coverage output (the image build only compiles the service)
+*_test.go
+coverage.out
+coverage.html
+
+# Local build artifacts
+bin/
+dist/
+*.exe
+*.test
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Local environment, logs, and temporary files
+.env
+.env.*
+*.log
+*.tmp
+*.swp
+*~
